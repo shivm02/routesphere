@@ -1,0 +1,16 @@
+export const env = {
+  port: Number(process.env.PORT || 4000),
+  nodeEnv: process.env.NODE_ENV || 'development',
+  databaseUrl: process.env.DATABASE_URL || 'postgresql://routesphere:routesphere_dev_password@localhost:5432/routesphere',
+  redisUrl: process.env.REDIS_URL || 'redis://localhost:6379',
+  trackingServiceUrl: process.env.TRACKING_SERVICE_URL || 'http://localhost:8000',
+  jwtAccessSecret: process.env.JWT_ACCESS_SECRET || 'dev-access-secret-change-me',
+  jwtRefreshSecret: process.env.JWT_REFRESH_SECRET || 'dev-refresh-secret-change-me',
+  webhookHmacSecret: process.env.WEBHOOK_HMAC_SECRET || 'dev-webhook-hmac-secret',
+  smtpHost: process.env.SMTP_HOST || 'localhost',
+  smtpPort: Number(process.env.SMTP_PORT || 1025),
+  smtpFrom: process.env.SMTP_FROM || 'dispatch@routesphere.local',
+  mapsFailRate: Number(process.env.MAPS_FAIL_RATE || 0),
+  notificationFailRate: Number(process.env.NOTIFICATION_FAIL_RATE || 0),
+  logLevel: process.env.LOG_LEVEL || 'info',
+};

@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: RouteSphere Logistics Platform API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4000/api/v1
+  - url: http://localhost:8000/api/v1
+paths:
+  /auth/login: { post: { summary: Authenticate and issue JWT + refresh token } }
+  /auth/refresh: { post: { summary: Rotate refresh token } }
+  /shipments:
+    get: { summary: List role-scoped shipments }
+    post: { summary: Create shipment, geocode, generate ZPL label }
+  /shipments/track/{trackingNumber}: { get: { summary: Customer-safe sanitized tracking } }
+  /shipments/{id}/status: { patch: { summary: Transition shipment state machine } }
+  /shipments/{id}/pod: { post: { summary: Capture Proof of Delivery } }
+  /dispatch/assign: { post: { summary: Transactional row-locked assignment } }
+  /dispatch/optimize: { post: { summary: CVRPTW 2-Opt route optimization } }
+  /gps/events: { post: { summary: Idempotent out-of-order-safe GPS ingestion } }
+  /tracking/shipments/{shipmentId}/eta: { get: { summary: Real-time ETA projection } }
+  /webhooks/carrier: { post: { summary: HMAC-SHA256 verified carrier webhook } }

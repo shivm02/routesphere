@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base { body { @apply bg-[#f4f6f9] text-slate-900 antialiased; } }
+.tabular-nums { font-variant-numeric: tabular-nums; }

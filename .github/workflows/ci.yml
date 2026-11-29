@@ -1,0 +1,47 @@
+name: RouteSphere CI
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+jobs:
+  tracking-python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - working-directory: services/tracking
+        run: pip install -r requirements.txt
+      - working-directory: services/tracking
+        run: pytest -v --cov=app
+      - working-directory: services/tracking
+        run: python benchmarks/route_benchmark.py
+  api-node-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - working-directory: apps/api
+        run: npm install && npm run build && npm test
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - working-directory: apps/web
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+          NEXT_PUBLIC_TRACKING_URL: http://localhost:8000/api/v1
+        run: npm install && npm run build
+  compose-check:
+    runs-on: ubuntu-latest
+    needs: [tracking-python-tests, api-node-tests, web-build]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet

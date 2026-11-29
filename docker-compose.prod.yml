@@ -1,0 +1,48 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: routesphere-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/nginx/routesphere.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./infra/certs:/etc/nginx/certs:ro
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+      tracking:
+        condition: service_healthy
+    networks:
+      - edge
+  postgres:
+    ports: []
+    networks: [internal]
+  redis:
+    ports: []
+    networks: [internal]
+  tracking:
+    ports: []
+    networks: [internal, edge]
+  api:
+    ports: []
+    environment:
+      NODE_ENV: production
+    networks: [internal, edge]
+  worker:
+    environment:
+      NODE_ENV: production
+    networks: [internal]
+  web:
+    ports: []
+    networks: [edge]
+
+networks:
+  edge:
+    driver: bridge
+  internal:
+    driver: bridge
+    internal: true
